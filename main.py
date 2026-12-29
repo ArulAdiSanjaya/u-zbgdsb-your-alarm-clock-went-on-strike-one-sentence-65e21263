@@ -42,6 +42,17 @@ def validate(line: str) -> None:
     assert "your boss" in line, "the lie needs its witness"
     # Punch word closes the line; nothing after it dilutes the joke.
     assert line.endswith("done being your alibi."), "punch word must close the line"
+    assert line.count("alibi") == 1, "one alibi, landed once at the end"
+    # Each timestamp appears exactly once: a repeated time would blur
+    # which moment is the alarm, the snooze, and the lie.
+    for stamp in ("6:15", "6:24", "7:40"):
+        assert line.count(stamp) == 1, f"{stamp} must appear exactly once"
+    # Both quoted phrases are balanced, and the lie is quoted after
+    # the snooze renaming, never before it.
+    assert line.count('"') == 4, "two quoted phrases, quotes balanced"
+    assert line.index('"five more minutes,"') < line.index(
+        '"my alarm never went off,"'
+    ), "snooze renaming before the lie, in that order"
     assert "  " not in line, "clean single sentence, no double spaces"
     # Economy is scored, so lock the revised length: any future
     # padding has to argue with this assert.
